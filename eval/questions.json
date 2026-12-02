@@ -1,0 +1,8 @@
+[
+  {"question": "What is the first-year B.Tech fee?", "category": "fees", "expect": ["46,900"]},
+  {"question": "What is the tuition fee per annum for B.Tech?", "category": "fees", "expect": ["30,000"]},
+  {"question": "How many classes does Ms. Seema have on Monday?", "category": "timetable", "expect": ["2"]},
+  {"question": "How many classes are there on Tuesday?", "category": "timetable", "expect": ["6"]},
+  {"question": "Who won the cricket world cup in 2011?", "category": "refusal", "expect_refusal": true},
+  {"question": "What is the capital of France?", "category": "refusal", "expect_refusal": true}
+]

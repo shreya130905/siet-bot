@@ -1,0 +1,35 @@
+day,slot,group,subject,teacher,source_file
+Monday,9am-10am,,Universal Human Values (UHV),Ms. Aarti,7th-semester-timetable.pdf
+Monday,10am-11am,,Soft Computing (SC),Ms. Diksha,7th-semester-timetable.pdf
+Monday,11am-1pm,G1,Data Science Lab (LAB 4),Ms. Seema,7th-semester-timetable.pdf
+Monday,11am-1pm,G2,Big Data Lab (LAB 3),Ms. Aarti,7th-semester-timetable.pdf
+Monday,1pm-2pm,,Break,,7th-semester-timetable.pdf
+Monday,2pm-3pm,,Data Science (DS),Ms. Seema,7th-semester-timetable.pdf
+Tuesday,9am-11am,G1,Project,Ms. Diksha,7th-semester-timetable.pdf
+Tuesday,9am-11am,G2,Project,Ms. Aarti,7th-semester-timetable.pdf
+Tuesday,11am-12pm,,Big Data (BD),Ms. Aarti,7th-semester-timetable.pdf
+Tuesday,12pm-1pm,,Open Elective (OE),VF,7th-semester-timetable.pdf
+Tuesday,1pm-2pm,,Break,,7th-semester-timetable.pdf
+Tuesday,2pm-3pm,,Universal Human Values (UHV),Ms. Aarti,7th-semester-timetable.pdf
+Tuesday,3pm-4pm,,Soft Computing (SC),Ms. Diksha,7th-semester-timetable.pdf
+Wednesday,9am-10am,,Soft Computing (SC),Ms. Diksha,7th-semester-timetable.pdf
+Wednesday,10am-11am,,Open Elective (OE),VF,7th-semester-timetable.pdf
+Wednesday,11am-1pm,G1,Project,Ms. Nisha,7th-semester-timetable.pdf
+Wednesday,11am-1pm,G2,Project,Ms. Seema,7th-semester-timetable.pdf
+Wednesday,1pm-2pm,,Break,,7th-semester-timetable.pdf
+Wednesday,2pm-3pm,,Big Data (BD),Ms. Aarti,7th-semester-timetable.pdf
+Wednesday,3pm-4pm,,Data Science (DS),Ms. Seema,7th-semester-timetable.pdf
+Thursday,9am-11am,G1,Project,Ms. Aarti,7th-semester-timetable.pdf
+Thursday,9am-11am,G2,Project,Mr. Parminder,7th-semester-timetable.pdf
+Thursday,11am-1pm,G1,Project,Ms. Seema,7th-semester-timetable.pdf
+Thursday,11am-1pm,G2,Project,Ms. Nisha,7th-semester-timetable.pdf
+Thursday,1pm-2pm,,Break,,7th-semester-timetable.pdf
+Thursday,2pm-3pm,,Universal Human Values (UHV),Ms. Aarti,7th-semester-timetable.pdf
+Thursday,3pm-4pm,,Data Science (DS),Ms. Seema,7th-semester-timetable.pdf
+Friday,9am-11am,G1,Big Data,Ms. Aarti,7th-semester-timetable.pdf
+Friday,9am-11am,G2,Data Science,Ms. Seema,7th-semester-timetable.pdf
+Friday,11am-12pm,,Open Elective (OE),VF,7th-semester-timetable.pdf
+Friday,12pm-1pm,,Big Data,Ms. Aarti,7th-semester-timetable.pdf
+Friday,1pm-2pm,,Break,,7th-semester-timetable.pdf
+Friday,2pm-3pm,G1,Project,Mr. Parminder,7th-semester-timetable.pdf
+Friday,2pm-3pm,G2,Project,Ms. Diksha,7th-semester-timetable.pdf

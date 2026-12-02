@@ -1,0 +1,9 @@
+program,course,department,sanctioned_intake,source_url
+B.Tech,Computer Engineering,,90,https://gecnilokheri.ac.in/BtechCourse.aspx
+B.Tech,Computer Science Engineering (AI & ML),,30,https://gecnilokheri.ac.in/BtechCourse.aspx
+B.Tech,Electronics & Communication Engineering,,60,https://gecnilokheri.ac.in/BtechCourse.aspx
+B.Tech,Mechanical Engineering,,60,https://gecnilokheri.ac.in/BtechCourse.aspx
+B.Tech,Civil Engineering,,60,https://gecnilokheri.ac.in/BtechCourse.aspx
+B.Tech,Electrical Engineering,,60,https://gecnilokheri.ac.in/BtechCourse.aspx
+M.Tech,Robotics and Artificial Intelligence,Computer Science & Engineering,18,https://gecnilokheri.ac.in/MtechCourse.aspx
+M.Tech,Advanced Manufacturing Technology,Mechanical Engineering,18,https://gecnilokheri.ac.in/MtechCourse.aspx

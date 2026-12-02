@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask SIET · Admin</title>
+<style>
+  :root { --bg:#0a0d0b; --panel:#131915; --user:#1e2a23; --text:#e8f3ec; --muted:#8fa597; --accent:#3fae75; --border:#1e2a23; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 16px; }
+  h2 { font-size:16px; margin:28px 0 8px; color:var(--muted); font-weight:600; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+  input { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font:inherit; }
+  button, .btn { background:var(--accent); color:var(--bg); border:none; border-radius:8px; padding:9px 14px; font-weight:600; cursor:pointer; text-decoration:none; font-size:14px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .card span { display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+  .card b { font-size:22px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; background:var(--panel); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; background:var(--user); }
+  .used { color:var(--muted); font-size:14px; }
+  @media (max-width:600px) { body { padding:12px; } .card b { font-size:18px; } }
+  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  .top h1 { margin:0; }
+  .nav { display:flex; gap:8px; flex-wrap:wrap; }
+  .navbtn { color:var(--muted); border:1px solid var(--border); padding:7px 12px; border-radius:8px; text-decoration:none; font-size:14px; }
+  .navbtn:hover { color:var(--text); }
+</style>
+</head>
+<body>
+ <div class="top">
+  <h1>Admin dashboard</h1>
+  <nav class="nav">
+    <a class="navbtn" href="/">Back to chat</a>
+    <a class="navbtn" href="/eval">Evaluation</a>
+  </nav>
+</div>
+
+  <div class="row">
+    <input id="key" type="password" placeholder="Admin key">
+    <button id="load">Load</button>
+    <a class="btn" id="csv" href="#">Download feedback CSV</a>
+  </div>
+
+  <div class="cards">
+    <div class="card"><span>Total questions</span><b id="total">-</b></div>
+    <div class="card"><span>Refusal rate</span><b id="refusal">-</b></div>
+    <div class="card"><span>Avg response time</span><b id="avg">-</b></div>
+    <div class="card"><span>👍 / 👎 (latest)</span><b id="fb">-</b></div>
+  </div>
+
+  <h2>Answer sources</h2>
+  <div class="used" id="used">-</div>
+
+  <h2>Top questions</h2>
+  <table id="top"></table>
+
+  <h2>Recent questions</h2>
+  <table id="recent"></table>
+</div>
+
+<script>
+const keyEl = document.getElementById("key");
+keyEl.value = sessionStorage.getItem("adminKey") || "";
+
+function fillTable(id, cols, rows) {
+  const t = document.getElementById(id);
+  t.innerHTML = "";
+  const head = document.createElement("tr");
+  cols.forEach(c => {
+    const th = document.createElement("th");
+    th.textContent = c.label;
+    head.appendChild(th);
+  });
+  t.appendChild(head);
+  rows.forEach(r => {
+    const tr = document.createElement("tr");
+    cols.forEach(c => {
+      const td = document.createElement("td");
+      td.textContent = c.get(r);
+      tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+}
+
+async function load() {
+  const key = keyEl.value.trim();
+  if (!key) return;
+  sessionStorage.setItem("adminKey", key);
+  document.getElementById("csv").href = "/admin/feedback.csv?key=" + encodeURIComponent(key);
+
+  const r = await fetch("/admin/stats?key=" + encodeURIComponent(key));
+  if (!r.ok) { alert("Wrong key ya server error (" + r.status + ")"); return; }
+  const d = await r.json();
+
+  document.getElementById("total").textContent = d.total;
+  document.getElementById("refusal").textContent = d.refusal_rate + "%";
+  document.getElementById("avg").textContent = d.avg_ms + " ms";
+  document.getElementById("fb").textContent = d.feedback.up + " / " + d.feedback.down;
+  document.getElementById("used").textContent =
+    d.used.length ? d.used.map(u => u.used + ": " + u.n).join("   ·   ") : "Abhi koi data nahi";
+
+  fillTable("top",
+    [{ label: "Question", get: r => r.question }, { label: "Times asked", get: r => r.n }],
+    d.top);
+
+  fillTable("recent",
+    [
+      { label: "Time (UTC)", get: r => r.created_at },
+      { label: "Question", get: r => r.question },
+      { label: "Used", get: r => r.used },
+      { label: "Refusal", get: r => r.refusal ? "Yes" : "No" },
+      { label: "ms", get: r => r.latency_ms }
+    ],
+    d.recent);
+}
+
+document.getElementById("load").addEventListener("click", load);
+keyEl.addEventListener("keydown", e => { if (e.key === "Enter") load(); });
+if (keyEl.value) load();
+</script>
+</body>
+</html>

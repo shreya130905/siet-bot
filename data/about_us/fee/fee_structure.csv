@@ -1,0 +1,25 @@
+program,session,component,fee_first_year,fee_later_years,source_url
+B.Tech,2024-25,Tuition Fee (per annum),30000,30000,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Student Fund (per annum),3000,3000,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Seminar/Conference etc. (per annum),500,500,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Student Aid Fund (per annum),500,500,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Lab Development Internet Placement Counseling Training (per annum),2500,2500,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Examination Fee (per annum),4000,4000,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Sports Youth Welfare Magazine Medical NSS I-Card etc. (per annum),2000,2000,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,University Registration Fee (one time / continuation per annum),1500,800,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,University Development Fee (per annum),1600,1600,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,University Establishment Charge (per annum),800,800,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Caution Money (one time),500,500,https://gecnilokheri.ac.in/FeeDetails.aspx
+B.Tech,2024-25,Total,46900,45700,https://gecnilokheri.ac.in/FeeDetails.aspx
+M.Tech,2024-25,Tuition Fee (per annum),15000,15000,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Student Fund (per annum),3000,3000,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Seminar/Conference etc. (per annum),500,500,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Student Aid Fund (per annum),500,500,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Lab Development Internet Placement Counseling Training (per annum),2500,2500,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Examination Fee (per annum),4000,4000,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Sports Youth Welfare Magazine Medical NSS I-Card etc. (per annum),2000,2000,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,University Registration Fee (one time / continuation per annum),1500,800,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,University Development Fee (per annum),1600,1600,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,University Establishment Charge (per annum),900,900,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Caution Money (one time),500,500,https://gecnilokheri.ac.in/MtechFeeDetails.aspx
+M.Tech,2024-25,Total,32000,30800,https://gecnilokheri.ac.in/MtechFeeDetails.aspx

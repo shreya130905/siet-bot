@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask SIET · Evaluation</title>
+<style>
+  :root { --bg:#0a0d0b; --panel:#131915; --user:#1e2a23; --text:#e8f3ec; --muted:#8fa597; --accent:#3fae75; --border:#1e2a23; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+  .wrap { max-width:1000px; margin:0 auto; }
+  h1 { font-size:22px; margin:0 0 16px; }
+  h2 { font-size:16px; margin:28px 0 8px; color:var(--muted); font-weight:600; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  input, select { background:var(--panel); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font:inherit; }
+  button { background:var(--accent); color:var(--bg); border:none; border-radius:8px; padding:9px 14px; font-weight:600; cursor:pointer; font-size:14px; }
+  button:disabled { opacity:0.5; cursor:default; }
+  .note { color:var(--muted); font-size:13px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .card span { display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+  .card b { font-size:22px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; background:var(--panel); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; background:var(--user); }
+  .ans { color:var(--muted); font-size:13px; }
+  .full { color:#4ade80; font-weight:600; }
+  .partial { color:#facc15; font-weight:600; }
+  .none { color:#f87171; font-weight:600; }
+  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  .top h1 { margin:0; }
+  .nav { display:flex; gap:8px; flex-wrap:wrap; }
+  .navbtn, .navbtn:visited { color:var(--muted); border:1px solid var(--border); padding:7px 12px; border-radius:8px; text-decoration:none; font-size:14px; }
+  .navbtn:hover { color:var(--text); }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Evaluation</h1>
+  <nav class="nav">
+    <a class="navbtn" href="/">Back to chat</a>
+    <a class="navbtn" href="/admin">Admin dashboard</a>
+  </nav>
+</div>
+
+  <div class="row">
+    <input id="key" type="password" placeholder="Admin key">
+    <select id="runs">
+      <option value="1">1 run</option>
+      <option value="3" selected>3 runs</option>
+      <option value="5">5 runs</option>
+    </select>
+    <button id="run">Run evaluation</button>
+    <span class="note" id="status"></span>
+  </div>
+
+  <div class="cards">
+    <div class="card"><span>Overall accuracy</span><b id="acc">-</b></div>
+    <div class="card"><span>Passed runs / Total runs</span><b id="count">-</b></div>
+    <div class="card"><span>Questions</span><b id="qs">-</b></div>
+  </div>
+
+  <h2>Category-wise accuracy</h2>
+  <table id="cats"></table>
+
+  <h2>Question-wise results</h2>
+  <table id="results"></table>
+</div>
+
+<script>
+const keyEl = document.getElementById("key");
+keyEl.value = sessionStorage.getItem("adminKey") || "";
+
+function fillTable(id, cols, rows) {
+  const t = document.getElementById(id);
+  t.innerHTML = "";
+  const head = document.createElement("tr");
+  cols.forEach(c => {
+    const th = document.createElement("th");
+    th.textContent = c.label;
+    head.appendChild(th);
+  });
+  t.appendChild(head);
+  rows.forEach(r => {
+    const tr = document.createElement("tr");
+    cols.forEach(c => {
+      const td = document.createElement("td");
+      const v = c.get(r);
+      if (v instanceof Node) td.appendChild(v);
+      else td.textContent = v;
+      tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+}
+
+function rateSpan(r) {
+  const s = document.createElement("span");
+  s.textContent = r.passed_runs + "/" + r.runs;
+  s.className = r.passed_runs === r.runs ? "full" : (r.passed_runs === 0 ? "none" : "partial");
+  return s;
+}
+
+async function run() {
+  const key = keyEl.value.trim();
+  if (!key) return;
+  sessionStorage.setItem("adminKey", key);
+
+  const btn = document.getElementById("run");
+  const status = document.getElementById("status");
+  const runs = document.getElementById("runs").value;
+  btn.disabled = true;
+  status.textContent = "Running...";
+
+  try {
+    const r = await fetch("/admin/evaluate?key=" + encodeURIComponent(key) + "&runs=" + runs, { method: "POST" });
+    if (!r.ok) { alert("Wrong key ya server error (" + r.status + ")"); return; }
+    const d = await r.json();
+
+    document.getElementById("acc").textContent = d.accuracy + "%";
+    document.getElementById("count").textContent = d.passed + " / " + d.total_runs;
+    document.getElementById("qs").textContent = d.questions;
+
+    fillTable("cats",
+      [
+        { label: "Category", get: c => c.category },
+        { label: "Passed runs", get: c => c.passed + " / " + c.runs },
+        { label: "Accuracy", get: c => c.accuracy + "%" }
+      ],
+      d.categories);
+
+    fillTable("results",
+      [
+        { label: "Pass rate", get: r => rateSpan(r) },
+        { label: "Category", get: r => r.category },
+        { label: "Question", get: r => r.question },
+        { label: "Answer (pehli run)", get: r => {
+            const s = document.createElement("span");
+            s.className = "ans";
+            s.textContent = r.answer.length > 200 ? r.answer.slice(0, 200) + "..." : r.answer;
+            return s;
+        }}
+      ],
+      d.results);
+
+    status.textContent = "Done";
+  } catch (e) {
+    alert("Error: " + e.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("run").addEventListener("click", run);
+</script>
+</body>
+</html>
